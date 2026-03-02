@@ -1,0 +1,145 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+    background: linear-gradient(135deg, #2b3b1e 0%, #710707 50%, #475569 100%);
+    min-height: 100vh; color: #1e293b; 
+}
+
+.navbar { 
+    position: fixed; top: 0; width: 100%; 
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); 
+    z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.1); 
+}
+
+.nav-container { 
+    max-width: 1400px; margin: 0 auto; padding: 1rem 2rem; 
+    display: flex; justify-content: space-between; align-items: center; 
+}
+
+.logo { font-size: 2rem; font-weight: 700; color: #1e3a8a; }
+
+.nav-menu { display: flex; list-style: none; gap: 2rem; }
+
+.nav-link { 
+    color: #64748b; text-decoration: none; padding: 0.5rem 1rem; 
+    border-radius: 8px; font-weight: 500; transition: all 0.3s; cursor: pointer;
+}
+
+.nav-link:hover, .nav-link.active { 
+    color: #1e3a8a; background: rgba(30,58,138,0.1); 
+}
+
+.auth-buttons { display: flex; gap: 1rem; }
+
+.auth-btn, .signup { 
+    padding: 0.75rem 1.5rem; border: 1px solid rgba(0,0,0,0.1); 
+    border-radius: 8px; background: rgba(255,255,255,0.8); 
+    color: #374151; font-weight: 500; cursor: pointer; transition: all 0.3s; 
+}
+
+.signup { background: #1e3a8a; color: white; border-color: #1e3a8a; }
+
+.auth-btn:hover { background: rgba(255,255,255,1); }
+.signup:hover { background: #f59e0b; }
+
+.main-content { margin-top: 80px; min-height: 100vh; padding: 2rem; }
+
+.section { 
+    display: none; min-height: 90vh; max-width: 1600px; margin: 0 auto 4rem; 
+}
+
+.section.active { 
+    display: flex; align-items: center; justify-content: center; padding: 2rem; 
+}
+
+.content { 
+    text-align: center; width: 100%; max-width: 1200px; padding: 6rem 4rem; 
+    border-radius: 32px; backdrop-filter: blur(20px); 
+    border: 1px solid rgba(255,255,255,0.4); 
+    box-shadow: 0 40px 100px rgba(0,0,0,0.15); margin: 2rem; 
+}
+
+.content h1 { 
+    font-size: 5rem; font-weight: 700; color: #1e293b; 
+    margin-bottom: 2rem; line-height: 1.1; 
+}
+
+.content p { 
+    font-size: 2rem; color: #475569; margin-bottom: 1.5rem; font-weight: 400; 
+}
+
+/* Navy-Gold 3-SHADE GRADIENTS FOR EACH BOX */
+#home .content { 
+    background: linear-gradient(135deg, #fedbfa 0%, #bfdbfe 50%, #e0e7ff 100%); 
+    /* Light Blue → Sky Blue → Soft Indigo */
+}
+
+#about .content { 
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fef9c3 100%); 
+    /* Gold → Amber → Pale Gold */
+}
+
+#academics .content { 
+    background: linear-gradient(135deg, #f6f0ff 0%, #fee0e8 50%, #f8fafc 100%); 
+    /* Ice Blue → Light Blue → Soft Gray */
+}
+
+#placements .content { 
+    background: linear-gradient(135deg, #fdecec 0%, #d1fae5 50%, #f0fdf4 100%); 
+    /* Mint → Light Green → Pale Mint */
+}
+
+#contact .content { 
+    background: linear-gradient(135deg, #fdf4ff 0%, #eae8ff 50%, #fcfcff 100%); 
+    /* Lavender → Light Purple → Pale Lilac */
+}
+
+.modal { 
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.6); z-index: 2000; backdrop-filter: blur(10px); 
+}
+
+.modal-box { 
+    background: rgba(255,255,255,0.95); margin: 10% auto; padding: 3rem; 
+    width: 90%; max-width: 500px; border-radius: 24px; position: relative; 
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3); 
+}
+
+.close { 
+    position: absolute; right: 1.5rem; top: 1.5rem; font-size: 2rem; 
+    cursor: pointer; color: #9ca3af; 
+}
+
+.close:hover { color: #f59e0b; }
+
+.modal-box h2 { 
+    color: #1e293b; margin-bottom: 2rem; text-align: center; 
+    font-size: 1.8rem; font-weight: 600; 
+}
+
+.modal-box input { 
+    width: 100%; padding: 1.2rem; margin-bottom: 1.2rem; 
+    border: 1px solid #d1d5db; border-radius: 12px; font-size: 1.1rem; 
+}
+
+.modal-box input:focus { 
+    outline: none; border-color: #1e3a8a; 
+    box-shadow: 0 0 0 3px rgba(30,58,138,0.1); 
+}
+
+.modal-box button { 
+    width: 100%; padding: 1.2rem; background: #1e3a8a; 
+    color: white; border: none; border-radius: 12px; 
+    font-weight: 600; cursor: pointer; font-size: 1.1rem; 
+}
+
+.modal-box button:hover { background: #f59e0b; }
+
+@media (max-width: 768px) { 
+    .nav-menu { display: none; } 
+    .content { margin: 1rem; padding: 3rem 2rem; } 
+    .content h1 { font-size: 3rem; } 
+    .content p { font-size: 1.5rem; } 
+    .section { padding: 1rem; } 
+}
